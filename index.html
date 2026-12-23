@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0c1015">
+<title>平安夜的车票 · 九又四分之三站台</title>
+<link rel="stylesheet" href="trip.css">
+<link rel="preload" href="platform.jpg" as="image">
+</head>
+<body>
+<svg class="icons" aria-hidden="true"><defs>
+<symbol id="i-map" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m7.4 16.6 2.8-6.4 6.4-2.8-2.8 6.4Z"/></symbol>
+<symbol id="i-on" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+<symbol id="i-off" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m-6 0 6-6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z" fill="currentColor"/></symbol>
+<symbol id="i-hold" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.4"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 1.5 6"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M3 16v5h5m8 0h5v-5"/></symbol>
+<symbol id="i-tick" viewBox="0 0 24 24"><path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4V5ZM15 5v3m0 3v2m0 3v3"/></symbol>
+<symbol id="i-head" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6M3 13h4v8H5a2 2 0 0 1-2-2zM21 13h-4v8h2a2 2 0 0 0 2-2z"/></symbol>
+</defs></svg>
+<main id="frame" data-mode="cover">
+ <div id="glow" aria-hidden="true"></div>
+ <div class="stage">
+  <video id="journey" playsinline webkit-playsinline preload="auto" src="express.mp4" poster="platform.jpg" disablepictureinpicture></video>
+ </div>
+ <div id="cover">
+  <div id="picture"></div>
+  <div class="header">
+   <div class="seal"><span>9</span><span class="fraction"><i>3</i><i>4</i></span></div>
+   <div class="name">HOGWARTS<br>EXPRESS</div>
+  </div>
+  <div class="invitation">
+    <p class="minor">国王十字车站<i>✦</i>平安夜</p>
+    <h1>开往霍格沃茨</h1>
+    <p class="seat">这趟车，给你留了靠窗的位置。</p>
+    <button id="board" aria-label="轻触车票出发">
+     <img class="stub" alt="十二月二十四日，九又四分之三站台，七号车厢，靠窗座位 01A" src="ticket.webp">
+     <span id="start"><span class="dotstar">✦</span>轻触车票出发<span class="dotstar">✦</span></span>
+    </button>
+    <div class="listen"><svg><use href="#i-head"/></svg>戴上耳机，听听站台上的声音</div>
+  </div>
+ </div>
+ <div id="hit"></div>
+ <div id="outro">
+  <div><p class="minor">HOGWARTS<i>✦</i>24 DEC</p>
+  <h2>平安夜快乐。</h2><p>今晚，礼堂里有一盏灯为你亮着。</p>
+  <button id="again" class="pill"><svg><use href="#i-reset"/></svg>再坐一次</button></div>
+ </div>
+ <canvas id="dust"></canvas>
+ <div class="top tools"><button class="ico" id="goHome" aria-label="返回车票"><svg><use href="#i-tick"/></svg></button><span id="scene"></span><button class="ico" id="chapters" aria-label="选择沿途风景"><svg><use href="#i-map"/></svg><span>旅程</span></button><button class="ico" id="sound" aria-label="静音"><svg><use href="#i-on"/></svg></button></div>
+ <div class="bottom tools">
+  <div class="tip" id="tip">轻触画面可停留，拖动可环顾</div>
+  <div class="keys">
+   <button class="ico" aria-label="暂停" id="play"><svg><use href="#i-hold"/></svg></button>
+   <span id="time">0:00</span><input type="range" min="0" max="55.25" step=".01" value="0" id="track" aria-label="旅程进度"><span id="length">0:55</span>
+   <button class="ico" id="fullscreen" aria-label="全屏"><svg><use href="#i-full"/></svg></button>
+  </div>
+ </div>
+ <p id="note" role="status"></p>
+ <div class="shade" id="map" hidden>
+  <div class="sheet" role="dialog" aria-label="选择旅程" aria-modal="true">
+  <button class="ico close" aria-label="关闭" id="close"><svg><use href="#i-x"/></svg></button>
+  <p class="small">HOGWARTS EXPRESS</p>
+  <h3>想在哪一站停留？</h3>
+  <div id="list"></div>
+  </div>
+ </div>
+</main>
+<script src="trip.js"></script>
+</body></html>
